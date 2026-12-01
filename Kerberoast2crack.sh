@@ -1,10 +1,11 @@
 #!/bin/bash
 
+CURRENT_DATE=$(date +%Y-%m-%d)
 DOMAIN=""
 USERNAME=""
 PASSWORD=""
 DC_IP=""
-OUTPUT_FILE="hash.txt"
+OUTPUT_FILE="kerberoast_$CURRENT_DATE"
 DEFAULT_WORDLIST="/usr/share/wordlists/rockyou.txt"
 WORDLIST=""
 
