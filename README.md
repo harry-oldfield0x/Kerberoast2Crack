@@ -14,6 +14,13 @@ A bash script that automates the full Kerberoasting workflow: enumerate SPN acco
 ./Kerberoast2crack.sh -d <domain> -u <username> -p <password> -i <dc-ip>
 ```
 
+## With custom wordlist
+
+```bash
+./Kerberoast2crack.sh -d <domain> -u <username> -p <password> -i <dc-ip> -w </path/to/wordlist>
+
+```
+
 **Example:**
 
 ```bash
