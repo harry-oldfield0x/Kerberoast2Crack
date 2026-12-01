@@ -5,7 +5,7 @@ DOMAIN=""
 USERNAME=""
 PASSWORD=""
 DC_IP=""
-OUTPUT_FILE="kerberoast_$CURRENT_DATE"
+OUTPUT_FILE="kerberoast_$CURRENT_DATE.txt"
 DEFAULT_WORDLIST="/usr/share/wordlists/rockyou.txt"
 WORDLIST=""
 
