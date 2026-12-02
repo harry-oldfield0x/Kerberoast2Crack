@@ -27,5 +27,10 @@ A bash script that automates the full Kerberoasting workflow: enumerate SPN acco
 ./Kerberoast2crack.sh -d corp.local -u svc_sql -p SqlPassword123! -i 10.10.155.26
 ```
 
+## Output
+
+- `kerberoast_<timestamp>.txt` — raw hashcat-formatted hashes
+
+
 ## Disclaimer 
 For use against systems you own or are authorized to test, not for unauthorized use.
