@@ -34,3 +34,5 @@ A bash script that automates the full Kerberoasting workflow: enumerate SPN acco
 
 ## Disclaimer 
 For use against systems you own or are authorized to test, not for unauthorized use.
+
+Still in testing phase
